@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.*
+.git
+.gitignore
+.vscode
+.tanstack
+.output
+*.log
+coverage
+docs
+.DS_Store
+Thumbs.db
+README.md
