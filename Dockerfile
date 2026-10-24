@@ -20,6 +20,8 @@ RUN bun install --frozen-lockfile --production
 
 FROM oven/bun:1-alpine AS runtime
 WORKDIR /app
+# A cached base layer can be months old; take Alpine's security fixes now.
+RUN apk upgrade --no-cache
 ENV NODE_ENV=production
 COPY --chown=bun:bun --from=build /app/dist ./dist
 COPY --chown=bun:bun --from=build /app/start.mjs ./start.mjs
